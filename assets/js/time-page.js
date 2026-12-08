@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   'use strict';
 
   const data = window.MEI_TIME_DATA;
@@ -86,7 +86,7 @@
     const index = eventIndex(event);
     const important = isImportant(event);
     const note = event.n && event.n !== '—' ? `<small>${event.n}</small>` : '';
-    const off = event.off ? `<small>非北京事件 · ${event.off}</small>` : '';
+    const off = '';
     return `
       <li id="ev-${index}" class="${important ? 'major' : 'minor'}" data-year="${yearOf(event)}">
         <time>${event.d}</time>
@@ -300,7 +300,7 @@
     document.querySelectorAll('#time .vid').forEach(card => {
       card.addEventListener('click', () => {
         const src = card.dataset.src;
-        if (!src) return showToast('影像待接入');
+        if (!src) return showToast('影像加载失败');
         const video = document.createElement('video');
         video.poster = card.dataset.poster || '';
         video.preload = 'metadata';
