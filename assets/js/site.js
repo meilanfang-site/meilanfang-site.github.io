@@ -1,7 +1,6 @@
 ﻿(() => {
   'use strict';
 
-  // 开屏视频与首页音乐尚未提供。设置为空时，页面不会请求任何不存在的媒体文件。
   const HOME_VIDEO_BASE = './assets/homepage/';
   const HOME_VIDEO_SRC = 'audio/开屏视频.mp4';
   const HOME_VIDEO_POSTER = 'poster/开屏视频封面.png';
