@@ -236,8 +236,9 @@
         else img.style.display = 'none';
         return;
       }
+      img.decoding = 'async';
+      img.loading = 'lazy';
       img.src = src;
-      img.loading = 'eager';
       img.addEventListener('error', () => {
         const fig = img.closest('.fig');
         if (fig) fig.classList.add('noimg');
