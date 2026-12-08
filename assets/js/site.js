@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   'use strict';
 
   // 开屏视频与首页音乐尚未提供。设置为空时，页面不会请求任何不存在的媒体文件。
@@ -84,7 +84,7 @@
 
     video.addEventListener('loadeddata', () => {
       if (videoFallback) videoFallback.hidden = true;
-      if (videoStatus) videoStatus.textContent = '开屏视频已接入 · 当前静音';
+      if (videoStatus) videoStatus.textContent = '当前静音';
       if (playButton) playButton.hidden = false;
       if (soundButton && !backgroundMusic) {
         soundButton.textContent = '开启声音';
@@ -96,13 +96,13 @@
       if (video.parentNode) video.parentNode.removeChild(video);
       video = null;
       if (videoFallback) videoFallback.hidden = false;
-      if (videoStatus) videoStatus.textContent = '开屏视频待接入';
+      if (videoStatus) videoStatus.textContent = '开屏视频加载失败';
       if (playButton) playButton.hidden = true;
       if (soundButton && !backgroundMusic) {
-        soundButton.textContent = '音乐待接入';
+        soundButton.textContent = '开启声音';
         soundButton.setAttribute('aria-pressed', 'false');
       }
-      showToast('开屏视频暂未接入，页面继续使用预留画面');
+      showToast('开屏视频加载失败');
     });
 
     video.addEventListener('play', () => {
@@ -134,7 +134,7 @@
   if (soundButton) {
     soundButton.addEventListener('click', async () => {
       if (!backgroundMusic && !video) {
-        showToast('首页音乐尚未提供，暂不播放任何音频');
+        showToast('暂无音频');
         return;
       }
 
@@ -158,14 +158,14 @@
       video.muted = !video.muted;
       soundButton.textContent = video.muted ? '开启声音' : '关闭声音';
       soundButton.setAttribute('aria-pressed', String(!video.muted));
-      if (videoStatus) videoStatus.textContent = video.muted ? '视频已接入 · 当前静音' : '视频已接入 · 声音开启';
+      if (videoStatus) videoStatus.textContent = video.muted ? '当前静音' : '声音开启';
     });
   }
 
   if (playButton) {
     playButton.addEventListener('click', async () => {
       if (!video) {
-        showToast('开屏视频尚未提供');
+        showToast('视频加载失败');
         return;
       }
       if (video.paused) {
