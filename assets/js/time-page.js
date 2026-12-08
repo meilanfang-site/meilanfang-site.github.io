@@ -237,7 +237,7 @@
         return;
       }
       img.src = src;
-      img.loading = 'lazy';
+      img.loading = 'eager';
       img.addEventListener('error', () => {
         const fig = img.closest('.fig');
         if (fig) fig.classList.add('noimg');
