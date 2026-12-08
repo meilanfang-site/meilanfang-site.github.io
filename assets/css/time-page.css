@@ -556,10 +556,10 @@ footer li::before{content:"·";position:absolute;left:0;color:var(--gold2)}
   letter-spacing:.14em;color:rgba(247,239,221,.7);margin:0}
 
 /* 入场动效 */
-.rev-up{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.22,.8,.3,1),transform .85s cubic-bezier(.22,.8,.3,1)}
+.rev-up{opacity:1;transform:none;transition:opacity .85s cubic-bezier(.22,.8,.3,1),transform .85s cubic-bezier(.22,.8,.3,1)}
 .rev-up.in{opacity:1;transform:none}
-.fig.rev-up img{clip-path:inset(10% 8% 10% 8%);transition:clip-path 1.2s cubic-bezier(.22,.8,.3,1)}
-.fig.rev-up.in img{clip-path:inset(0)}
+.fig.rev-up img{clip-path:none;transition:clip-path 1.2s cubic-bezier(.22,.8,.3,1)}
+.fig.rev-up.in img{clip-path:none}
 
 /* ───────── 响应式 ───────── */
 @media(max-width:1080px){
