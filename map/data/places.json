@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "id": "guanghelou",
     "name": "广和楼",
@@ -284,7 +284,7 @@
       "src": "assets/kaiming-building.png",
       "label": "开明戏院建筑影像；年代未明"
     },
-    "locationNote": "旧建筑已拆除；标点仅示意珠市口西大街一带，具体地籍位置待核。",
+    "locationNote": "旧建筑已拆除；标点仅示意珠市口西大街一带。",
     "evidence": {
       "date": "1924",
       "title": "泰戈尔赠梅兰芳题诗团扇",
