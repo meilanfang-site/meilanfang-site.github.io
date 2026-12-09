@@ -216,7 +216,6 @@
       card.addEventListener('click', () => {
         pendingStage = Number(card.dataset.stage);
         window.location.hash = '#time';
-        applyView();
       });
     });
   }
