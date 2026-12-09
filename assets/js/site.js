@@ -2,9 +2,9 @@
   'use strict';
 
   const HOME_VIDEO_BASE = './assets/homepage/';
-  const HOME_VIDEO_SRC = 'audio/开屏视频.mp4';
-  const HOME_VIDEO_POSTER = 'poster/开屏视频封面.png';
-  const HOME_VIDEO_PRELOAD = 'metadata';
+  const HOME_VIDEO_SRC = 'audio/intro-web.mp4';
+  const HOME_VIDEO_POSTER = 'poster/intro-poster.webp';
+  const HOME_VIDEO_PRELOAD = 'auto';
   const HOME_BGM_SRC = '';
 
   const homeView = document.getElementById('home');
@@ -109,12 +109,14 @@
     video.muted = true;
     video.autoplay = true;
     video.playsInline = true;
+    video.loop = true;
     video.setAttribute('playsinline', '');
     video.preload = HOME_VIDEO_PRELOAD;
     if (HOME_VIDEO_POSTER) video.poster = resolveHomeSrc(HOME_VIDEO_POSTER);
 
     video.addEventListener('loadeddata', () => {
       if (videoFallback) videoFallback.hidden = true;
+      video.play().catch(() => {});
       if (videoStatus) videoStatus.textContent = '当前静音';
       if (playButton) playButton.hidden = false;
       if (soundButton && !backgroundMusic) {
