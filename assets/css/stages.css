@@ -1,5 +1,28 @@
 body.is-stages { background: var(--paper); }
 
+.stage-back {
+  position: fixed;
+  top: calc(var(--nav-height) + 18px);
+  left: clamp(22px, 6vw, 64px);
+  z-index: 80;
+  padding: 8px 14px;
+  border: 1px solid rgba(117, 31, 40, .35);
+  background: rgba(251, 247, 239, .94);
+  color: var(--verm);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.stage-back:hover,
+.stage-back:focus-visible {
+  background: var(--verm);
+  border-color: var(--verm);
+  color: var(--white);
+}
+
 .stages-view { padding-bottom: 96px; }
 
 #time .ch[id] { scroll-margin-top: calc(var(--nav-height) + 12px); }

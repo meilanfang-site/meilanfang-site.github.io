@@ -11,6 +11,7 @@
   const stagesView = document.getElementById('stages');
   const timeView = document.getElementById('time');
   const aboutView = document.getElementById('about');
+  const stageBack = document.getElementById('stageBack');
   const siteNav = document.getElementById('siteNav');
   const enterButton = document.getElementById('enterButton');
   const videoStage = document.getElementById('videoStage');
@@ -40,11 +41,19 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  function scrollToStage(index) {
+  function setScrollTop(top) {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, top);
+    root.style.scrollBehavior = previous;
+  }
+
+  function stageScrollTop(index) {
     const target = document.querySelector(STAGE_TARGETS[index]);
-    if (!target) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    if (!target) return 0;
+    const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height'), 10) || 64;
+    return Math.max(0, target.getBoundingClientRect().top + window.scrollY - navHeight - 12);
   }
 
   function applyView() {
@@ -79,11 +88,13 @@
       document.title = '关于·项目｜梅兰芳与北京';
     }
 
-    window.scrollTo(0, 0);
     if (isTime && pendingStage !== null) {
       const index = pendingStage;
       pendingStage = null;
-      window.setTimeout(() => scrollToStage(index), 80);
+      setScrollTop(stageScrollTop(index));
+      requestAnimationFrame(() => setScrollTop(stageScrollTop(index)));
+    } else {
+      setScrollTop(0);
     }
     document.dispatchEvent(new CustomEvent('mei:viewchange', { detail: { view: isHome ? 'home' : hash.replace('#', '') } }));
   }
@@ -207,6 +218,14 @@
         window.location.hash = '#time';
         applyView();
       });
+    });
+  }
+
+  if (stageBack) {
+    stageBack.addEventListener('click', () => {
+      pendingStage = null;
+      window.location.hash = '#stages';
+      applyView();
     });
   }
 
