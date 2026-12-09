@@ -88,14 +88,14 @@
       document.title = '关于·项目｜梅兰芳与北京';
     }
 
+    let targetTop = 0;
     if (isTime && pendingStage !== null) {
       const index = pendingStage;
       pendingStage = null;
-      setScrollTop(stageScrollTop(index));
-      requestAnimationFrame(() => setScrollTop(stageScrollTop(index)));
-    } else {
-      setScrollTop(0);
+      targetTop = stageScrollTop(index);
     }
+    setScrollTop(targetTop);
+    requestAnimationFrame(() => setScrollTop(targetTop));
     document.dispatchEvent(new CustomEvent('mei:viewchange', { detail: { view: isHome ? 'home' : hash.replace('#', '') } }));
   }
 
