@@ -8,6 +8,7 @@
   const HOME_BGM_SRC = '';
 
   const homeView = document.getElementById('home');
+  const stagesView = document.getElementById('stages');
   const timeView = document.getElementById('time');
   const aboutView = document.getElementById('about');
   const siteNav = document.getElementById('siteNav');
@@ -18,6 +19,9 @@
   const soundButton = document.getElementById('soundButton');
   const playButton = document.getElementById('playButton');
   const toastEl = document.getElementById('toast');
+
+  const STAGE_TARGETS = ['#ch-0', '#ch-1', '#ch-2', '#ch-3', '#coda-content'];
+  let pendingStage = null;
 
   let video = null;
   let backgroundMusic = null;
@@ -36,34 +40,51 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
+  function scrollToStage(index) {
+    const target = document.querySelector(STAGE_TARGETS[index]);
+    if (!target) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+
   function applyView() {
     const hash = window.location.hash || '#home';
-    const view = hash === '#time' ? timeView : hash === '#about' ? aboutView : homeView;
+    const isStages = hash === '#stages';
+    const isTime = hash === '#time';
+    const view = isTime ? timeView : hash === '#about' ? aboutView : isStages ? stagesView : homeView;
     const isHome = view === homeView;
 
-    [homeView, timeView, aboutView].forEach(section => {
+    [homeView, stagesView, timeView, aboutView].forEach(section => {
       if (section) section.hidden = section !== view;
     });
 
     document.body.classList.toggle('is-home', isHome);
     document.body.classList.toggle('is-content', !isHome);
-    document.body.classList.toggle('is-time', hash === '#time');
+    document.body.classList.toggle('is-stages', isStages);
+    document.body.classList.toggle('is-time', isTime);
     if (siteNav) siteNav.hidden = isHome;
 
-    const current = isHome ? '' : hash === '#time' ? 'time' : 'about';
+    const current = isHome ? '' : (isTime || isStages) ? 'time' : 'about';
     document.querySelectorAll('.nav-links a[data-nav]').forEach(link => {
       link.classList.toggle('active', link.dataset.nav === current);
     });
 
     if (isHome) {
       document.title = '梅兰芳与北京｜时空交织中的城市记忆';
-    } else if (hash === '#time') {
+    } else if (isStages) {
+      document.title = '时间·五段｜梅兰芳与北京';
+    } else if (isTime) {
       document.title = '时间·人生｜梅兰芳与北京';
     } else {
       document.title = '关于·项目｜梅兰芳与北京';
     }
 
     window.scrollTo(0, 0);
+    if (isTime && pendingStage !== null) {
+      const index = pendingStage;
+      pendingStage = null;
+      window.setTimeout(() => scrollToStage(index), 80);
+    }
     document.dispatchEvent(new CustomEvent('mei:viewchange', { detail: { view: isHome ? 'home' : hash.replace('#', '') } }));
   }
 
@@ -125,7 +146,7 @@
 
   if (enterButton) {
     enterButton.addEventListener('click', () => {
-      window.location.hash = '#time';
+      window.location.hash = '#stages';
       applyView();
     });
   }
@@ -179,9 +200,20 @@
     });
   }
 
+  function initStageCards() {
+    document.querySelectorAll('.stage-card[data-stage]').forEach(card => {
+      card.addEventListener('click', () => {
+        pendingStage = Number(card.dataset.stage);
+        window.location.hash = '#time';
+        applyView();
+      });
+    });
+  }
+
   window.addEventListener('hashchange', applyView);
 
   initVideo();
   initBackgroundMusic();
+  initStageCards();
   applyView();
 })();

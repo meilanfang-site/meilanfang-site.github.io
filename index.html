@@ -10,13 +10,14 @@
   <link rel="stylesheet" href="./assets/css/site.css?v=3">
   <link rel="stylesheet" href="./assets/css/time-page.css?v=2">
   <link rel="stylesheet" href="./assets/css/time-enhancements.css">
+  <link rel="stylesheet" href="./assets/css/stages.css?v=1">
 </head>
 <body class="is-home">
   <header class="site-nav" id="siteNav" hidden>
     <div class="nav-inner">
       <a class="nav-brand" href="#home" aria-label="返回首页序厅">梅兰芳与北京</a>
       <nav class="nav-links" aria-label="全站导航">
-        <a href="#time" data-nav="time">时间</a>
+        <a href="#stages" data-nav="time">时间</a>
         <a href="./map/index.html" data-nav="space">空间</a>
         <a href="#about" data-nav="about">关于</a>
       </nav>
@@ -62,6 +63,54 @@
       </div>
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="view content-view stages-view" id="stages" aria-labelledby="stagesTitle" hidden>
+      <div class="stages-inner">
+        <h2 class="stages-lead" id="stagesTitle">一个人的一生，可以被写成一部艺术史，也可以被还原成一张城市地图。下面五段按时间排开，每一段都落在北京城里几处具体的街巷与戏楼——点开一段，从那一年的那座戏楼读起。</h2>
+        <div class="stage-grid">
+          <button class="stage-card" type="button" data-stage="0">
+            <span class="stage-no">壹</span>
+            <span class="stage-years">1894 — 1912</span>
+            <span class="stage-title">生与启蒙</span>
+            <span class="stage-desc">从祖宅的一方院落，到广和楼第一次亮起的灯。</span>
+            <span class="stage-route">李铁拐斜街 → 百顺胡同 → 前门外肉市街</span>
+            <span class="stage-count"><strong>4</strong> 个时间节点</span>
+          </button>
+          <button class="stage-card" type="button" data-stage="1">
+            <span class="stage-no">贰</span>
+            <span class="stage-years">1913 — 1932</span>
+            <span class="stage-title">成名与革新</span>
+            <span class="stage-desc">吉祥园的新戏、开明戏院的国际访客、无量大人胡同的客厅。</span>
+            <span class="stage-route">金鱼胡同 → 珠市口 → 粮食店街 → 无量大人胡同</span>
+            <span class="stage-count"><strong>17</strong> 个时间节点</span>
+          </button>
+          <button class="stage-card" type="button" data-stage="2">
+            <span class="stage-no">叁</span>
+            <span class="stage-years">1932 — 1949</span>
+            <span class="stage-title">离京与坚守</span>
+            <span class="stage-desc">城外的十七年。空间离开了北京，记忆仍在延续。</span>
+            <span class="stage-route">无量大人胡同宅第空置 · 辗转上海、香港</span>
+            <span class="stage-count"><strong>5</strong> 个时间节点</span>
+          </button>
+          <button class="stage-card" type="button" data-stage="3">
+            <span class="stage-no">肆</span>
+            <span class="stage-years">1949 — 1961</span>
+            <span class="stage-title">归京与最后十年</span>
+            <span class="stage-desc">回到护国寺街 9 号。居所与人民剧场相距一百五十米。</span>
+            <span class="stage-route">护国寺街 9 号 ⇌ 护国寺街 74 号</span>
+            <span class="stage-count"><strong>10</strong> 个时间节点</span>
+          </button>
+          <button class="stage-card" type="button" data-stage="4">
+            <span class="stage-no">伍</span>
+            <span class="stage-years">1961 — 今</span>
+            <span class="stage-title">记忆延续</span>
+            <span class="stage-desc">旧居成为纪念馆，剧院以他命名。</span>
+            <span class="stage-route">护国寺街 · 青云胡同 → 平安里西大街</span>
+            <span class="stage-count"><strong>6</strong> 个时间节点</span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <section class="view content-view time-view" id="time" aria-labelledby="timeTitle" hidden>
@@ -622,7 +671,7 @@
     </section>
   </main>
 
-  <script src="./assets/js/site.js?v=2" defer></script>
+  <script src="./assets/js/site.js?v=3" defer></script>
   <script src="./assets/js/time-data.js" defer></script>
   <script src="./assets/js/time-page.js?v=2" defer></script>
 </body>
