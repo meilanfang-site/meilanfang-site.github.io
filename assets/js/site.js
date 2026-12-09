@@ -2,7 +2,7 @@
   'use strict';
 
   const HOME_VIDEO_BASE = './assets/homepage/';
-  const HOME_VIDEO_SRC = 'audio/intro-web.mp4';
+  const HOME_VIDEO_SRC = 'audio/intro-lite.mp4';
   const HOME_VIDEO_POSTER = 'poster/intro-poster.webp';
   const HOME_VIDEO_PRELOAD = 'auto';
   const HOME_BGM_SRC = '';
